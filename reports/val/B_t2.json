@@ -1,0 +1,15 @@
+{
+  "oracle_valid_rate": {
+    "value": 0.9782608695652174,
+    "ci_lo": 0.9347826086956522,
+    "ci_hi": 1.0,
+    "n": 46
+  },
+  "e2e_valid_rate": {
+    "value": 0.9767441860465116,
+    "ci_lo": 0.9302325581395349,
+    "ci_hi": 1.0,
+    "n": 43
+  },
+  "note": "no T2 reference on this split, only parse validity"
+}

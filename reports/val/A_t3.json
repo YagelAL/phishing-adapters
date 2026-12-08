@@ -1,0 +1,17 @@
+{
+  "n_pred_phishing": 76,
+  "n_t3": 76,
+  "valid_2_3_sentences_rate": {
+    "value": 0.8026315789473685,
+    "ci_lo": 0.7105263157894737,
+    "ci_hi": 0.8819078947368417,
+    "n": 76
+  },
+  "judge_score": {
+    "value": 3.539473684210526,
+    "ci_lo": 3.25,
+    "ci_hi": 3.8157894736842106,
+    "n": 76
+  },
+  "judge_parse_failures": 0
+}

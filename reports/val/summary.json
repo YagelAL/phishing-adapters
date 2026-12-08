@@ -1,0 +1,220 @@
+{
+  "split": "val",
+  "limit": 200,
+  "n_emails": 200,
+  "systems": {
+    "A": {
+      "t1": {
+        "accuracy": {
+          "value": 0.77,
+          "ci_lo": 0.705,
+          "ci_hi": 0.825,
+          "n": 200
+        },
+        "precision": {
+          "value": 0.5,
+          "ci_lo": 0.3845679012345679,
+          "ci_hi": 0.6117690956979808,
+          "n": 200
+        },
+        "recall": {
+          "value": 0.8260869565217391,
+          "ci_lo": 0.7083079268292684,
+          "ci_hi": 0.926829268292683,
+          "n": 200
+        },
+        "f1": {
+          "value": 0.6229508196721311,
+          "ci_lo": 0.5081233822260569,
+          "ci_hi": 0.7154776422764229,
+          "n": 200
+        },
+        "unparseable_rate": {
+          "value": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 200
+        },
+        "suspiciously_high": false
+      },
+      "t2": {
+        "oracle_valid_rate": {
+          "value": 0.9347826086956522,
+          "ci_lo": 0.8695652173913043,
+          "ci_hi": 1.0,
+          "n": 46
+        },
+        "e2e_valid_rate": {
+          "value": 0.9868421052631579,
+          "ci_lo": 0.9605263157894737,
+          "ci_hi": 1.0,
+          "n": 76
+        },
+        "note": "no T2 reference on this split, only parse validity"
+      },
+      "t3": {
+        "n_pred_phishing": 76,
+        "n_t3": 76,
+        "valid_2_3_sentences_rate": {
+          "value": 0.8026315789473685,
+          "ci_lo": 0.7105263157894737,
+          "ci_hi": 0.8819078947368417,
+          "n": 76
+        },
+        "judge_score": {
+          "value": 3.539473684210526,
+          "ci_lo": 3.25,
+          "ci_hi": 3.8157894736842106,
+          "n": 76
+        },
+        "judge_parse_failures": 0
+      },
+      "latency": {
+        "p50_s": {
+          "value": 0.057982254307717085,
+          "ci_lo": 0.05649270489811897,
+          "ci_hi": 0.06335984077304602,
+          "n": 200
+        },
+        "p95_s": {
+          "value": 2.998873219778761,
+          "ci_lo": 2.4889431465417147,
+          "ci_hi": 3.2500417586416006,
+          "n": 200
+        },
+        "mean_s": {
+          "value": 0.8584393119812012,
+          "ci_lo": 0.7008280894493218,
+          "ci_hi": 1.0363941488558193,
+          "n": 200
+        },
+        "mode": "single-stream sequential, end to end per email"
+      },
+      "cost": {
+        "gpu_hours_per_1000": 0.23845536443922255,
+        "cost_per_1000_usd": 0.0,
+        "gpus": 1,
+        "gpu_hourly_usd": 0.0,
+        "rate_source": "TODO named cloud list price",
+        "gpu_type": "TODO",
+        "note": "modeled, not billed"
+      }
+    },
+    "B": {
+      "t1": {
+        "accuracy": {
+          "value": 0.985,
+          "ci_lo": 0.965,
+          "ci_hi": 1.0,
+          "n": 200
+        },
+        "precision": {
+          "value": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 200
+        },
+        "recall": {
+          "value": 0.9347826086956522,
+          "ci_lo": 0.8541666666666666,
+          "ci_hi": 1.0,
+          "n": 200
+        },
+        "f1": {
+          "value": 0.9662921348314606,
+          "ci_lo": 0.9213483146067416,
+          "ci_hi": 1.0,
+          "n": 200
+        },
+        "unparseable_rate": {
+          "value": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 200
+        },
+        "suspiciously_high": true
+      },
+      "t2": {
+        "oracle_valid_rate": {
+          "value": 0.9782608695652174,
+          "ci_lo": 0.9347826086956522,
+          "ci_hi": 1.0,
+          "n": 46
+        },
+        "e2e_valid_rate": {
+          "value": 0.9767441860465116,
+          "ci_lo": 0.9302325581395349,
+          "ci_hi": 1.0,
+          "n": 43
+        },
+        "note": "no T2 reference on this split, only parse validity"
+      },
+      "t3": {
+        "n_pred_phishing": 43,
+        "n_t3": 43,
+        "valid_2_3_sentences_rate": {
+          "value": 0.9302325581395349,
+          "ci_lo": 0.8372093023255814,
+          "ci_hi": 1.0,
+          "n": 43
+        },
+        "judge_score": {
+          "value": 4.395348837209302,
+          "ci_lo": 4.1395348837209305,
+          "ci_hi": 4.627906976744186,
+          "n": 43
+        },
+        "judge_parse_failures": 0
+      },
+      "latency": {
+        "p50_s": {
+          "value": 0.07975360471755266,
+          "ci_lo": 0.06500636554555968,
+          "ci_hi": 0.08043687464669347,
+          "n": 200
+        },
+        "p95_s": {
+          "value": 2.2800719133112577,
+          "ci_lo": 2.031008684569968,
+          "ci_hi": 2.6743951271753708,
+          "n": 200
+        },
+        "mean_s": {
+          "value": 0.517566645075567,
+          "ci_lo": 0.3871625013074372,
+          "ci_hi": 0.6487433186429553,
+          "n": 200
+        },
+        "mode": "single-stream sequential, end to end per email"
+      },
+      "cost": {
+        "gpu_hours_per_1000": 0.14376851252099085,
+        "cost_per_1000_usd": 0.0,
+        "gpus": 1,
+        "gpu_hourly_usd": 0.0,
+        "rate_source": "TODO named cloud list price",
+        "gpu_type": "TODO",
+        "note": "modeled, not billed"
+      }
+    }
+  },
+  "gold_status": null,
+  "pinned": {
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "temperature": 0,
+    "seed": 42,
+    "reasoning_effort_C": "medium",
+    "gpu_type": {
+      "A": "TODO",
+      "B": "TODO"
+    }
+  },
+  "privacy": {
+    "leaves_machine": [
+      "HF downloads of public models and the dataset (no email text sent)",
+      "W&B metrics and configs (no email text, no model outputs)"
+    ],
+    "stays_on_cluster": "email text, model outputs, judge inputs and outputs"
+  },
+  "wandb_run_id": "x60t1coc"
+}

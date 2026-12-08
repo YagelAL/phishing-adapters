@@ -1,0 +1,33 @@
+{
+  "accuracy": {
+    "value": 0.985,
+    "ci_lo": 0.965,
+    "ci_hi": 1.0,
+    "n": 200
+  },
+  "precision": {
+    "value": 1.0,
+    "ci_lo": 1.0,
+    "ci_hi": 1.0,
+    "n": 200
+  },
+  "recall": {
+    "value": 0.9347826086956522,
+    "ci_lo": 0.8541666666666666,
+    "ci_hi": 1.0,
+    "n": 200
+  },
+  "f1": {
+    "value": 0.9662921348314606,
+    "ci_lo": 0.9213483146067416,
+    "ci_hi": 1.0,
+    "n": 200
+  },
+  "unparseable_rate": {
+    "value": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n": 200
+  },
+  "suspiciously_high": true
+}
