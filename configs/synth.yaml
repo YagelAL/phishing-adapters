@@ -1,0 +1,15 @@
+seed: 42
+target: 1000
+batch_size: 200
+tensor_parallel_size: 1
+dtype: auto
+max_model_len: 4096
+gpu_memory_utilization: 0.90
+schema_path: configs/schemas/t2_extract.json
+sampling:
+  temperature: 0.2
+  top_p: 0.9
+  max_tokens: 400
+t3:
+  min_sentences: 2
+  max_sentences: 3

@@ -1,0 +1,31 @@
+{
+  "n_calls_per_arm": 200,
+  "warmup_calls": 10,
+  "seed": 42,
+  "design": "same prompts in both arms (task cycles t1,t2,t3 over validation emails), fixed decode length 8 tokens (min_tokens=max_tokens), per-arm cache-buster tag in system message, single stream, arm order alternating then repeated; repeated arm sends every call to the classify adapter",
+  "alternating": {
+    "n": 200,
+    "p50": 0.1150022940710187,
+    "p95": 0.11791758397594095,
+    "mean": 0.1079676970699802
+  },
+  "repeated": {
+    "n": 200,
+    "p50": 0.11467325524426997,
+    "p95": 0.11771245766431093,
+    "mean": 0.10773017382714897
+  },
+  "p50_diff_s": 0.00032903882674872875,
+  "p50_diff_ci95_s": [
+    -0.0004215831693727523,
+    0.00046474575065076347
+  ],
+  "p50_diff_ci_method": "empirical percentile bootstrap (1000 resamples) of p50(alternating)-p50(repeated), paired resampling of call indices",
+  "mean_paired_diff_s": 0.00023752324283123018,
+  "mean_paired_diff_ci95_s": [
+    0.00012191416171845048,
+    0.0003650375821162015
+  ],
+  "mean_paired_diff_ci_method": "common.bootstrap_ci on paired per-call differences",
+  "wandb_run_id": "r4fq7y69"
+}

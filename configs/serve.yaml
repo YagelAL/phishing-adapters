@@ -1,0 +1,9 @@
+max_lora_rank: 32
+max_loras: 3
+max_model_len: 4096
+gpu_memory_utilization: 0.85
+adapters:
+  adapter_classify: adapters/adapter_classify
+  adapter_extract: adapters/adapter_extract
+  adapter_summarize: adapters/adapter_summarize
+extra_args: []

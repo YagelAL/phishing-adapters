@@ -1,0 +1,55 @@
+seed: 42
+wandb_project: phishing-adapters
+split: val                  # val | test | gold (gold needs data/gold/gold.json status REVIEWED)
+systems: [A, B, C]
+n_boot: 1000
+request_timeout_s: 300
+
+base_urls:                  # OpenAI-compatible vLLM servers, include /v1
+  A: http://localhost:8001/v1
+  B: http://localhost:8002/v1
+  C: http://localhost:8003/v1
+  judge: http://localhost:8004/v1
+
+adapter_models:             # system B model names, as registered in serve.yaml
+  t1: adapter_classify
+  t2: adapter_extract
+  t3: adapter_summarize
+
+reasoning_effort: medium    # system C only, sent as chat_template_kwargs
+
+max_tokens:                 # per system and task; C needs room for reasoning tokens
+  A: {t1: 8, t2: 512, t3: 200}
+  B: {t1: 8, t2: 512, t3: 200}
+  C: {t1: 2048, t2: 4096, t3: 2048}
+
+judge_splits: [gold]        # splits where the T3 judge runs (it needs no reference, add val to use it there)
+judge_rubric: >
+  Score the summary from 1 (bad) to 5 (excellent) using three criteria: faithfulness to the email,
+  coverage of the key indicators (sender, URLs, domains, urgency cues, why it is suspicious),
+  and no invented facts. Any fact that is not in the email or the indicators caps the score at 2.
+  Reply with strict JSON only: {"score": <integer 1-5>, "reason": "<one sentence>"}
+
+field_matching:             # documentation of the rules implemented in benchmark.py
+  urls: common.normalize_url, set comparison
+  domains: common.normalize_domain, set comparison
+  urgency_cues: lowercase and strip, set comparison
+  sender: lowercase and strip, exact match
+  exact_match: all four fields equal
+  field_f1: micro F1 over urls, domains, urgency_cues items plus sender as one item
+
+cost:                       # modeled, not billed: gpu_hours_for_1000_emails * gpu_hourly_usd
+  A: {gpu_type: TODO, gpus: 1, gpu_hourly_usd: 0.0, rate_source: TODO named cloud list price}
+  B: {gpu_type: TODO, gpus: 1, gpu_hourly_usd: 0.0, rate_source: TODO named cloud list price}
+  C: {gpu_type: TODO, gpus: 1, gpu_hourly_usd: 0.0, rate_source: TODO named cloud list price}
+
+pinned:
+  VLLM_USE_FLASHINFER_SAMPLER: "0"
+  temperature: 0
+  seed: 42
+
+privacy:
+  leaves_machine:
+    - HF downloads of public models and the dataset (no email text sent)
+    - W&B metrics and configs (no email text, no model outputs)
+  stays_on_cluster: email text, model outputs, judge inputs and outputs

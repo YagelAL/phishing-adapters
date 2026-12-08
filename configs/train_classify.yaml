@@ -1,0 +1,21 @@
+task: t1
+rank: 16
+lr: 2.0e-4
+epochs: 3
+batch_size: 8
+grad_accum: 2
+max_len: null          # null = common.TRAIN_MAX_LEN
+warmup_ratio: 0.03
+weight_decay: 0.0
+grad_clip: 1.0
+dropout: 0.05
+patience: 1
+target_modules: [q_proj, k_proj, v_proj, o_proj]
+train_file: data/processed/train.jsonl
+val_file: data/processed/val.jsonl            # null = deterministic hold-out from train_file
+holdout: 0.1
+eval_batch_size: 16
+gen_batch_size: 16
+max_new_tokens: 300
+gen_limit: null           # cap on held-out rows that are generated for metrics (null = all)
+log_every: 10

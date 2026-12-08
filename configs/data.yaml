@@ -1,0 +1,18 @@
+seed: 42
+raw_path: data/raw/texts.json
+revision_path: data/raw/REVISION.txt
+filter:
+  min_chars: 300
+  # the plan's header regex (?im)^(from|subject):\s keeps only 33 of 20,137 rows (texts.json has no header lines), so the filter is len>=300 and a URL or '@'
+  regex: '(?i)https?://|www\.|@'
+dedup:
+  shingle_words: 5
+  num_perm: 128
+  threshold: 0.8
+split:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+gold:
+  n: 150
+  min_phishing: 50

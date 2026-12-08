@@ -1,0 +1,24 @@
+# data (phishing content, never committed)
+data/raw/
+data/processed/
+data/synthetic/
+data/gold/
+# trained weights (local only)
+adapters/
+# scanner raw output
+reports/security/
+# W&B local dirs
+wandb/
+# python
+__pycache__/
+*.pyc
+.venv/
+# smoke runs and resumable outputs
+data/smoke/
+reports/smoke/
+reports/*/*_outputs.jsonl
+reports/val/router_smoke.jsonl
+reports/latency_switching_calls.jsonl
+logs/
+reports/gptoss120b_fit.json
+review*.json

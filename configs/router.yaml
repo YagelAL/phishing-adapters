@@ -1,0 +1,19 @@
+base_url: http://localhost:8000
+health_timeout_s: 900
+request_timeout_s: 120
+models: {t1: adapter_classify, t2: adapter_extract, t3: adapter_summarize}
+max_tokens: {t1: 8, t2: 300, t3: 300}
+t2_retries: 1
+val_path: data/processed/val.jsonl
+smoke:
+  n: 20
+  out: reports/val/router_smoke.jsonl
+  summary: reports/val/router_smoke_summary.json
+switching:
+  n: 200
+  warmup: 10
+  n_boot: 1000
+  fixed_decode_tokens: 8
+  calls: reports/latency_switching_calls.jsonl
+  out: reports/latency_switching.json
+wandb_project: phishing-adapters

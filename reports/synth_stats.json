@@ -1,0 +1,12 @@
+{
+  "target": 1000,
+  "n_candidates": 1472,
+  "consumed": 1472,
+  "t2_rows": 1000,
+  "t3_rows": 1000,
+  "drop_parse": 9,
+  "drop_ground": 273,
+  "drop_t3": 178,
+  "t2_drop_rate": 0.19157608695652173,
+  "t3_drop_rate": 0.1495798319327731
+}

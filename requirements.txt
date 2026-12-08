@@ -1,0 +1,22 @@
+# Pinned from the cluster env envs/phishing_env_cu129 (job 23590770 smoke test passed).
+# Install with the CUDA 12.9 index: cluster nodes with driver 560 (CUDA 12.6) cannot run the CUDA 13 build.
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu129
+# vLLM: install the cu129 wheel from the GitHub release (the PyPI wheel needs libcudart.so.13), then
+#   pip install --no-deps --force-reinstall "https://github.com/vllm-project/vllm/releases/download/v0.31.0/vllm-0.31.0%2Bcu129-cp38-abi3-manylinux_2_28_x86_64.whl"
+# Uninstall torchcodec afterwards (audio only; its CUDA 13 build breaks vLLM import).
+# Runtime env: export VLLM_USE_FLASHINFER_SAMPLER=0 (no nvcc on the cluster for FlashInfer JIT).
+vllm==0.31.0
+torch==2.13.0+cu129
+torchvision==0.28.0+cu129
+torchaudio==2.11.0+cu129
+transformers==5.17.0
+peft==0.21.2
+accelerate==1.15.0
+datasets==5.2.0
+huggingface_hub==1.33.0
+wandb==0.31.0
+datasketch==2.0.0
+jsonschema==4.26.0
+PyYAML==6.0.3
+numpy==2.2.6
+pandas==2.3.3

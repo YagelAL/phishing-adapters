@@ -1,0 +1,45 @@
+{
+  "raw": {
+    "legitimate": 12465,
+    "phishing": 7672,
+    "total": 20137
+  },
+  "after_filter": {
+    "legitimate": 6392,
+    "phishing": 2094,
+    "total": 8486
+  },
+  "after_exact_dedup": {
+    "legitimate": 6391,
+    "phishing": 2093,
+    "total": 8484
+  },
+  "after_near_dedup": {
+    "legitimate": 6263,
+    "phishing": 1840,
+    "total": 8103
+  },
+  "near_dup_label_conflicts": 0,
+  "train": {
+    "legitimate": 5010,
+    "phishing": 1472,
+    "total": 6482
+  },
+  "val": {
+    "legitimate": 626,
+    "phishing": 184,
+    "total": 810
+  },
+  "test": {
+    "legitimate": 627,
+    "phishing": 184,
+    "total": 811
+  },
+  "gold": {
+    "legitimate": 100,
+    "phishing": 50,
+    "total": 150
+  },
+  "raw_revision": "55caf9af01ae498d68ff44886ff69a4b165eb54b",
+  "raw_sha256": "2479fdb94abb59332cc747f7b823a1651921b9828240c5dad0ffdba66ab02581"
+}
