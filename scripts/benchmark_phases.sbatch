@@ -49,7 +49,7 @@ up() {  # up <port> <pid>: wait for the server, fail if it died
   for i in $(seq 1 240); do
     curl -sf localhost:$1/v1/models >/dev/null && return 0
     kill -0 $2 2>/dev/null || { echo "server on $1 died"; return 1; }; sleep 10; done; echo "server on $1 timeout"; return 1; }
-wait_file() { for i in $(seq 1 360); do [ -s "$1" ] && return 0; sleep 10; done; echo "missing $1"; return 1; }
+wait_file() { for i in $(seq 1 $(( ${WAIT_MIN:-60} * 6 ))); do [ -s "$1" ] && return 0; sleep 10; done; echo "missing $1"; return 1; }
 CFG=configs/benchmark_run_${SLURM_JOB_ID}.yaml
 bench() { $PY src/benchmark.py --config $CFG "$@"; }
 run_split() {  # run_split <systems>: val subset, then gold (gold refuses unless REVIEWED)
