@@ -46,7 +46,7 @@ Cost = mean latency x 1000 x 1 GPU x hourly rate. Rates: $1.39 (RunPod A100 SXM,
 | C | 0.460 | $0.64 | $1.01 |
 
 ## Limitations
-- T1 is near saturated for B (accuracy 0.985, precision 1.000), and the benchmark script flags a T1 metric above 0.99 as suspiciously high. The two classes come from different sources, so style may separate them. The shortcut check (`src/check_t1_shortcut.py`) is still to be run. Read T1 as "separates these two groups", not general phishing detection.
+- T1 is near saturated for B (accuracy 0.985, precision 1.000), and the benchmark script flags a T1 metric above 0.99 as suspiciously high. Shortcut check on the same 200 rows (`src/check_t1_shortcut.py`): a TF-IDF + logistic regression baseline reaches F1 0.915, so the task is easy on bag-of-words alone and B's 0.966 is only 0.05 above it. A format-only baseline (length, case, URL, HTML, non-ASCII features) reaches F1 0.431, so no simple style shortcut separates the classes. 19 of 200 validation rows (14 phishing) have a training neighbor at Jaccard >= 0.5, a mild near-duplicate overlap below the dedup threshold of 0.8. Read T1 as "separates these two groups on this data", not general phishing detection.
 - Labels: the T1 label comes from the dataset. Some label-0 rows look suspicious on review, so there is label noise.
 - T2 and T3 references on training data are Qwen3-30B-A3B outputs, not human truth. Human review covered 34 gold rows only.
 - n is small: 200 validation rows (46 phishing). CIs are wide, and the T3 comparison rests on 43 to 76 summaries.
@@ -56,5 +56,5 @@ Cost = mean latency x 1000 x 1 GPU x hourly rate. Rates: $1.39 (RunPod A100 SXM,
 
 ## Open items
 - Gold results (n=34, 27 phishing, 7 legit) need the gold status set to REVIEWED by the user.
-- T1 shortcut check, T2 field-F1 against gold.
+- T2 field-F1 against gold.
 - Offline W&B runs are not all synced to the cloud project.
