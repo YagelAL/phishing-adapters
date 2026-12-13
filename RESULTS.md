@@ -46,7 +46,7 @@ Cost = mean latency x 1000 x 1 GPU x hourly rate. Rates: $1.39 (RunPod A100 SXM,
 | C | 0.460 | $0.64 | $1.01 |
 
 ## Limitations
-- T1 is near saturated for B (accuracy 0.985, flagged above 0.99 on other runs). The two classes come from different sources, so style may separate them. The shortcut check (`src/check_t1_shortcut.py`) is still to be run. Read T1 as "separates these two groups", not general phishing detection.
+- T1 is near saturated for B (accuracy 0.985, precision 1.000), and the benchmark script flags a T1 metric above 0.99 as suspiciously high. The two classes come from different sources, so style may separate them. The shortcut check (`src/check_t1_shortcut.py`) is still to be run. Read T1 as "separates these two groups", not general phishing detection.
 - Labels: the T1 label comes from the dataset. Some label-0 rows look suspicious on review, so there is label noise.
 - T2 and T3 references on training data are Qwen3-30B-A3B outputs, not human truth. Human review covered 34 gold rows only.
 - n is small: 200 validation rows (46 phishing). CIs are wide, and the T3 comparison rests on 43 to 76 summaries.
