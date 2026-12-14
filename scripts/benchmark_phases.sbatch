@@ -28,7 +28,7 @@ c["base_urls"] = {"A": "http://localhost:8001/v1", "B": "http://localhost:8001/v
 c["wandb_project"] = "phishing-adapters-v2"; c["judge_splits"] = []
 j = __import__("os").environ["SLURM_JOB_ID"]
 yaml.safe_dump(c, open(f"configs/benchmark_run_{j}.yaml", "w"), sort_keys=False)
-c["judge_splits"] = ["gold", "val"]
+c["judge_splits"] = ["gold", "val", "test"]
 yaml.safe_dump(c, open(f"configs/benchmark_judge_{j}.yaml", "w"), sort_keys=False)
 PYEOF
 
@@ -63,7 +63,8 @@ CFG=configs/benchmark_run_${SLURM_JOB_ID}.yaml
 bench() { $PY src/benchmark.py --config $CFG "$@"; }
 run_split() {  # run_split <systems>: val subset, then gold (gold refuses unless REVIEWED)
   bench --split val --limit $N --systems $1 || { echo "val $1 failed"; FAILED=1; }
-  bench --split gold --systems $1 || echo "gold $1 skipped (expected until REVIEWED)"; }
+  bench --split gold --systems $1 || echo "gold $1 skipped (expected until REVIEWED)"
+  [ "${RUN_TEST:-0}" = 1 ] && { bench --split test --systems $1 || { echo "test $1 failed"; FAILED=1; }; }; }
 # stop: kill the whole server process group (servers are started with setsid), SIGKILL as fallback
 stop() {
   kill -- -"$SRV" 2>/dev/null || kill "$SRV" 2>/dev/null
