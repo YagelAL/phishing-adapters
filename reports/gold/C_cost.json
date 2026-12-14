@@ -1,0 +1,9 @@
+{
+  "gpu_hours_per_1000": 1.1966785044198476,
+  "cost_per_1000_usd": 0.0,
+  "gpus": 1,
+  "gpu_hourly_usd": 0.0,
+  "rate_source": "TODO named cloud list price",
+  "gpu_type": "TODO",
+  "note": "modeled, not billed"
+}

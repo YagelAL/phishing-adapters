@@ -9,10 +9,11 @@ cd /path/to/workspace/phishing-adapters
 ENV=/path/to/workspace/envs/phishing_env_cu129; PY=$ENV/bin/python; export PATH=$ENV/bin:$PATH
 BASE=/path/to/workspace
 MODELS=$BASE/models
+[ "${LOCAL_MODELS:-0}" = 1 ] && MODELS=/tmp/yagelalfasi_models_${SLURM_JOB_ID}   # shared-fs reads were about 8 MB/s on some nodes, node-local disk is fast
 HF_CACHE=$BASE/hf_cache
 mkdir -p "$MODELS" "$HF_CACHE"
 export LD=$BASE/yagelalfasi_bench_${SLURM_JOB_ID}; mkdir -p "$LD/tmp"
-trap 'P=$(jobs -p); [ -n "$P" ] && { kill $P 2>/dev/null; sleep 3; kill -9 $P 2>/dev/null; wait $P 2>/dev/null; }; rm -rf -- "$LD"' EXIT TERM INT
+trap 'P=$(jobs -p); [ -n "$P" ] && { kill $P 2>/dev/null; sleep 3; kill -9 $P 2>/dev/null; wait $P 2>/dev/null; }; rm -rf -- "$LD"; [ "${LOCAL_MODELS:-0}" = 1 ] && rm -rf -- "$MODELS"' EXIT TERM INT
 export TMPDIR=$LD/tmp VLLM_CACHE_ROOT=$LD/vllm_cache TRITON_CACHE_DIR=$LD/triton XDG_CACHE_HOME=$LD/xdg
 export PYTHONUNBUFFERED=1 PYTHONPATH=src TOKENIZERS_PARALLELISM=false VLLM_USE_FLASHINFER_SAMPLER=0 WANDB_MODE=offline
 SCR_HF=/path/to/workspace/scratch/hf
