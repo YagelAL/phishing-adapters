@@ -71,5 +71,4 @@ Human-reviewed rows only: the 34 rows the user marked OK from a 150-row candidat
 
 ## Open items
 - Test split (811 rows) was not run.
-- Offline W&B runs for the gold phases are not synced to the cloud project.
 - T2 quality is below the 0.80 target (fuzzy cue matching and more training rows would be next).
